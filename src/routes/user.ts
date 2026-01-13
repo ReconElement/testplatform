@@ -71,10 +71,10 @@ user.post("/signup", async (req, res)=>{
         }
     }catch(e){
         console.log(`Error at route /signup on user router: ${e}`);
-        res.status(501).json({
+        res.status(401).json({
             success: false,
             data: null,
-            error: "INTERNAL_SERVER_ERROR"
+            error: "INVALID_CREDENTIALS"
         });
         return;
     }
@@ -132,10 +132,10 @@ user.post("/login", async (req, res)=>{
         }
     } catch (e) {
         console.log(`Error: ${e}`);
-        res.status(501).json({
+        res.status(401).json({
             success: false,
             data: null,
-            error: "INTERNAL_SERVER_ERROR"
+            error: "INVALID_CREDENTIALS"
         });
     }
 })
